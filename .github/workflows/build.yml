@@ -1,4 +1,4 @@
-name: Build WSA
+name: Build WSA (Magisk + GApps)
 
 on:
   workflow_dispatch:
@@ -6,6 +6,7 @@ on:
 jobs:
   build:
     runs-on: windows-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v3
@@ -16,15 +17,25 @@ jobs:
           python-version: '3.x'
 
       - name: Install dependencies
-        run: pip install requests tqdm
-
-      - name: Build WSA
         run: |
-          echo "这是用于构建 WSA 的步骤"
-          echo "你可以替换成你自己的 build.py"
+          pip install requests tqdm py7zr
+
+      - name: Download WSA + Magisk + GApps builder
+        run: |
+          curl -L -o builder.zip https://github.com/LSPosed/MagiskOnWSALocal/archive/refs/heads/main.zip
+          mkdir builder
+          tar -xf builder.zip -C builder --strip-components=1
+
+      - name: Prepare output folder
+        run: mkdir output
+
+      - name: Build WSA with Magisk + GApps
+        run: |
+          cd builder
+          python3 run.py --magisk --gapps --rootfs --output ../output
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: WSA-Build
+          name: WSA-Magisk-GApps
           path: output/*
