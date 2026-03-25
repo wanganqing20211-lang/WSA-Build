@@ -20,19 +20,18 @@ jobs:
         run: |
           pip install requests tqdm py7zr
 
-      - name: Download WSA + Magisk + GApps builder
+      - name: Download builder
         run: |
           curl -L -o builder.zip https://github.com/LSPosed/MagiskOnWSALocal/archive/refs/heads/main.zip
-          mkdir builder
-          tar -xf builder.zip -C builder --strip-components=1
+          powershell -Command "Expand-Archive builder.zip -DestinationPath builder"
 
       - name: Prepare output folder
         run: mkdir output
 
       - name: Build WSA with Magisk + GApps
         run: |
-          cd builder
-          python3 run.py --magisk --gapps --rootfs --output ../output
+          cd builder\MagiskOnWSALocal-main
+          python run.py --magisk --gapps --rootfs --output ../../output
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
