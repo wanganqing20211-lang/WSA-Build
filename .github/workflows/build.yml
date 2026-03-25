@@ -1,0 +1,30 @@
+name: Build WSA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.x'
+
+      - name: Install dependencies
+        run: pip install requests tqdm
+
+      - name: Build WSA
+        run: |
+          echo "这是用于打包 WSA 的步骤"
+          echo "你可以替换成实际的 build.py"
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: WSA-Build
+          path: output/*
